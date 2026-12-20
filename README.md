@@ -64,3 +64,30 @@ curl -fsS http://127.0.0.1:8000/predict \
 Ответ содержит одно число в поле `prediction`. Интерактивная документация доступна на `http://127.0.0.1:8000/docs`.
 
 Для остановки сервисов нажмите `Ctrl+C` в терминале с Compose и выполните `docker compose down`.
+
+## ДЗ2
+
+В `notebooks/03_mlflow.ipynb` сравниваются два запуска случайного леса.
+Тестовый MAE составил 109,94 при `min_samples_leaf=3` и 108,21 при
+`min_samples_leaf=6`. Параметры, метрики и обученные Pipeline записываются в MLflow.
+
+### Тесты и CI
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest -q
+```
+
+Workflow `.github/workflows/tests.yml` запускает тесты при `push` и `pull_request`.
+
+### Анализ прогнозов в Streamlit
+
+```bash
+python -m pip install -r requirements-streamlit.txt
+streamlit run app.py
+```
+
+Выполните последнюю ячейку `notebooks/03_mlflow.ipynb` и распакуйте
+`streamlit_predictions.zip`. Загрузите `predictions_base.csv` как базовую
+выборку и `predictions_new.csv` как новую. Приложение также принимает другие
+CSV с числовой колонкой `prediction`.
